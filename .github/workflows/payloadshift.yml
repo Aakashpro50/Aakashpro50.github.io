@@ -1,0 +1,22 @@
+name: PayloadShift tests
+on:
+  push:
+    paths: ['payloadshift/**', '.github/workflows/payloadshift.yml']
+  pull_request:
+    paths: ['payloadshift/**', '.github/workflows/payloadshift.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test comparison and CLI, then verify the offline build
+        working-directory: payloadshift
+        run: |
+          node --test core.test.mjs
+          node build.mjs
+          git diff --exit-code -- index.html
