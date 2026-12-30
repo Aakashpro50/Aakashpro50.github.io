@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>FlowBrief · n8n workflow handover checklist</title>
+<meta name="description" content="Turn an n8n workflow JSON export into a setup checklist, node inventory and Markdown handover. Runs locally in your browser.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v6h16v-6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2449df" stroke="none"/><path d="M9 18h5c5 0 3-8 8-8h5M14 18c5 0 3 8 8 8h5" stroke="white" stroke-width="2.5"/><g fill="white" stroke="none"><circle cx="9" cy="18" r="3"/><circle cx="26" cy="10" r="3"/><circle cx="26" cy="26" r="3"/></g></svg>FlowBrief</div>
+<a href="https://github.com/Aakashpro50/Aakashpro50.github.io/tree/main/n8n-flowbrief" rel="noreferrer" target="_blank">View on GitHub</a>
+</div></header>
+<main class="wrap">
+<div class="intro"><div class="kicker">n8n / WORKFLOW HANDOVER</div>
+<h1>From JSON to a <em>handover.</em></h1>
+<p>Turn your workflow export into a setup checklist and a Markdown guide.</p></div>
+<div class="layout">
+<div class="left">
+<section id="drop"><div class="fileicon"><svg><use href="#upload"/></svg></div>
+<h2>Drop a workflow here</h2><p>One n8n JSON file · Up to 5 MB</p>
+<div class="actions"><button id="pick" class="primary">Choose file</button><button id="paste">Paste JSON</button></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<div id="error" role="alert"></div>
+</section>
+<p class="private"><svg><use href="#lock"/></svg> Files stay in this tab. No uploads or sign-in.</p>
+<section class="source">
+<div class="bar"><span class="kicker" id="origin">SAMPLE WORKFLOW</span><button class="text" id="reset" hidden>Clear file</button></div>
+<h2 id="name">Daily reading list</h2>
+<label class="privateNames" hidden><input type="checkbox" id="names">Show original names in this tab only</label><div id="inventory"></div>
+<details><summary>How privacy works</summary><p>Reports use generated node IDs in export order and a fixed set of type labels. Workflow names, original node names, parameters, account names and keys are omitted. The structure can still be sensitive. Review before sharing.</p></details>
+</section>
+</div>
+<section class="paper">
+<div class="bar lead"><h2>Handover brief</h2><span id="tag">Example</span></div>
+<div class="metrics" id="metrics"></div>
+<div class="tabs" role="group" aria-label="Report view">
+<button data-view="tasks" aria-pressed="true">Checklist</button>
+<button data-view="routes" aria-pressed="false">Connections</button>
+<button data-view="md" aria-pressed="false">Markdown</button>
+</div>
+<div id="panel"></div>
+<div class="export"><button id="copyBtn"><svg><use href="#copy"/></svg> Copy</button><button id="download" class="primary"><svg><use href="#save"/></svg> Download .md</button></div>
+<div role="status" id="status"></div>
+</section></div>
+<footer>Built by <a href="https://github.com/Aakashpro50">Akash Das</a> · Independent tool for n8n exports. Always test the workflow before enabling it.</footer>
+</main>
+<dialog aria-labelledby="dialog-title"><form id="entry">
+<h2 id="dialog-title">Paste workflow JSON</h2>
+<p>Use a single export. Processing happens in this tab.</p>
+<textarea aria-label="Workflow JSON" spellcheck="false" autocomplete="off" autocapitalize="off" required autofocus placeholder='{ "nodes": [ ... ], "connections": { ... } }'></textarea>
+<div role="alert" id="pasteError"></div>
+<div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary">Build brief <svg><use href="#arrow"/></svg></button></div>
+</form></dialog>
+<script type="module" src="./app.mjs"></script>
+</body></html>

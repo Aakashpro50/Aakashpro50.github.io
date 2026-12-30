@@ -1,0 +1,16 @@
+{
+  "name": "Daily reading list",
+  "active": false,
+  "nodes": [
+    {"name":"Every morning","type":"n8n-nodes-base.scheduleTrigger","position":[0,0],"parameters":{"rule":{"interval":[{"field":"days","triggerAtHour":9}]}}},
+    {"name":"Read the feed","type":"n8n-nodes-base.rssFeedRead","position":[220,0],"parameters":{"url":"https://example.org/feed.xml"}},
+    {"name":"Pick a story","type":"n8n-nodes-base.limit","position":[440,0],"parameters":{"maxItems":1}},
+    {"name":"Log story","type":"n8n-nodes-base.googleSheets","position":[660,-90],"credentials":{"googleSheetsOAuth2Api":{"id":"demo-a","name":"Demo sheet"}},"parameters":{}},
+    {"name":"Send digest","type":"n8n-nodes-base.telegram","position":[660,90],"credentials":{"telegramApi":{"id":"demo-b","name":"Demo chat"}},"parameters":{},"disabled":true}
+  ],
+  "connections": {
+    "Every morning":{"main":[[{"node":"Read the feed","type":"main","index":0}]]},
+    "Read the feed":{"main":[[{"node":"Pick a story","type":"main","index":0}]]},
+    "Pick a story":{"main":[[{"node":"Log story","type":"main","index":0},{"node":"Send digest","type":"main","index":0}]]}
+  }
+}
