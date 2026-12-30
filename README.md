@@ -18,8 +18,12 @@ Check a webhook before a changed field quietly breaks an automation. Compare two
 
 - [PromptLens](https://github.com/Aakashpro50/prompt-lens-magic) generates four image prompts from one idea.
 - [Stock Sense](https://github.com/Aakashpro50/stock-sense-ai) analyzes a local CSV of historical prices.
-- [Portfolio](index.html) includes creator tools, finance calculators and browser games. Project images live in [assets](assets/).
+- [Playground](lab.html) includes 20 browser tools, 8 games and a live EMI calculator.
+
+## Portfolio preview
+
+[![Akash Das portfolio on desktop](assets/portfolio.webp)](https://aakashpro50.github.io/)
 
 ## Local preview
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root. Visit [the portfolio](http://localhost:8000/) or [FlowBrief](http://localhost:8000/n8n-flowbrief/). The portfolio loads external assets. FlowBrief also works directly from its HTML file.
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root. Visit [the portfolio](http://localhost:8000/) or [FlowBrief](http://localhost:8000/n8n-flowbrief/). The [homepage](index.html) uses local assets, [CSS](portfolio.css) and [JavaScript](portfolio.js). The greeting loads when the About section enters view, with a still fallback for reduced motion. FlowBrief also works directly from its HTML file.
