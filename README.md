@@ -1,14 +1,18 @@
 # Akash Das · Browser tools and automation
 
-[Open the portfolio](https://aakashpro50.github.io/) · [Try FlowBrief](https://aakashpro50.github.io/n8n-flowbrief/) · [Browse the source](n8n-flowbrief/)
+[Open the portfolio](https://aakashpro50.github.io/)
 
-## Featured project · FlowBrief for n8n
+## PayloadShift · Webhook JSON diff
 
-Drop a workflow export into the browser. Get a checklist of accounts to reconnect, schedules to verify and branches to test. Copy the result as Markdown for a teammate.
+Check a webhook before a changed field quietly breaks an automation. Compare two JSON samples, find affected n8n expressions and export a Markdown review. Runs offline in the browser or from a Node.js command line.
 
-[![FlowBrief showing a sample workflow, node inventory and handover checklist](n8n-flowbrief/preview.png)](https://aakashpro50.github.io/n8n-flowbrief/)
+**[Try the example](https://aakashpro50.github.io/payloadshift/)** · [Source and CLI](https://github.com/Aakashpro50/Aakashpro50.github.io/tree/main/payloadshift) · [Example report](https://github.com/Aakashpro50/Aakashpro50.github.io/blob/main/payloadshift/examples/review.md)
 
-[Read the guide](n8n-flowbrief/README.md) · [See sample output](n8n-flowbrief/examples/handover.md) · [Run the tests](n8n-flowbrief/tests/)
+[![PayloadShift showing three potential breaks in a webhook](https://raw.githubusercontent.com/Aakashpro50/Aakashpro50.github.io/main/payloadshift/preview.png)](https://aakashpro50.github.io/payloadshift/)
+
+## FlowBrief for n8n
+
+[Generate a setup checklist](https://aakashpro50.github.io/n8n-flowbrief/) from a workflow export before handing it to a teammate. [Browse the source](https://github.com/Aakashpro50/Aakashpro50.github.io/tree/main/n8n-flowbrief).
 
 ## More projects
 
