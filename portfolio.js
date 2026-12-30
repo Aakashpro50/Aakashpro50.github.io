@@ -15,6 +15,7 @@ avatar.onclick = () => {
   const wave = avatar.getAttribute("aria-pressed") !== "true";
   avatar.setAttribute("aria-pressed", String(wave));
   hint.firstChild.textContent = wave ? "Hey there! " : "Say hi! ";
+  window.open("mailto:aakashdas007@gmail.com", "_blank", "noopener");
 };
 const allow = matchMedia(
   "(pointer:fine) and (prefers-reduced-motion:no-preference)",
