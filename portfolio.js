@@ -61,7 +61,7 @@ if ("IntersectionObserver" in window && !quiet.matches) {
         mini.append(img);
         setTimeout(() => img.remove(), 2880);
       };
-      img.src = "assets/hello.webp";
+      img.src = "assets/hello.webp?v=2";
     },
     { threshold: 0.4 },
   );
