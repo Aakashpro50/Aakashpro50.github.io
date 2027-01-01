@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Local log triage for AI agents and API workflows. Evidence lines and actionable next steps without an API key."><title>Agent Doctor • Local log triage</title>
+<style>
+:root{color-scheme:dark;--background:#10171b;--surface:#192327;--stroke:#35454b;--fg:#ebf3ef;--muted:#b3c0bc;--green:#a7edc1;--amber:#efc685;--blue:#a8d9f5}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--fg);background:var(--background)}header,main,footer{max-width:1200px;margin:auto;padding:0 25px}header{padding-top:26px;display:flex;align-items:center;gap:10px;justify-content:space-between}.brand{font-weight:850;letter-spacing:.09em;font-size:.9rem;color:var(--green)}.badge{border:1px solid var(--stroke);border-radius:30px;padding:6px 11px;font-size:.78rem;color:var(--muted)}.hero{padding:38px 0 24px;max-width:800px}.hero h1{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.03;letter-spacing:-.045em;margin:5px 0 15px}.hero p,footer{color:var(--muted)}.small{font-size:.85rem}.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:15px}.panel{min-width:0;border:1px solid var(--stroke);border-radius:18px;background:var(--surface);padding:20px}h2{font-size:1.15rem;margin:0 0 8px}h3{font-size:1rem;margin:0}p{margin:6px 0}.actions,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}.muted{color:var(--muted)}button,input,textarea{font:inherit;color:var(--fg)}button{border:1px solid var(--stroke);background:#111b1f;padding:9px 13px;border-radius:10px;cursor:pointer;font-weight:650}button.primary{background:var(--green);color:#142b1d;border-color:var(--green)}button:hover{border-color:var(--green)}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}textarea{margin:12px 0;width:100%;min-height:260px;resize:vertical;border-radius:12px;border:1px solid var(--stroke);background:#10191d;padding:12px;font:.87rem/1.6 ui-monospace,monospace;display:block;overflow-wrap:anywhere}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 16px}.metric{background:var(--surface);border:1px solid var(--stroke);border-radius:14px;padding:12px}.metric strong{display:block;font-size:clamp(1.15rem,2.7vw,1.8rem);font-variant-numeric:tabular-nums}.metric span{display:block;font-size:.75rem;color:var(--muted)}.green{color:var(--green)}.amber{color:var(--amber)}.finding{padding:14px 0;border-top:1px solid var(--stroke)}.finding:first-child{border-top:0}.label{font-size:.75rem;border:1px solid var(--stroke);padding:3px 8px;border-radius:25px;color:var(--blue)}.evidence{font: .79rem/1.5 ui-monospace,monospace;color:var(--amber);overflow-wrap:anywhere}.findings{max-height:590px;overflow:auto;margin-top:12px}.error{color:#ffb5a8;min-height:1.5em}.notice{background:#131c20;border:1px solid var(--stroke);padding:10px;border-radius:10px;margin-top:13px;font-size:.84rem;color:var(--muted)}footer{padding-top:25px;padding-bottom:34px;font-size:.83rem}@media(max-width:740px){header,main,footer{padding-left:15px;padding-right:15px}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}.hero{padding-top:26px}.badge{max-width:44%;text-align:right}button{min-height:44px}textarea{min-height:210px}.findings{max-height:none}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<header><span class="brand">✚ AGENT DOCTOR</span><span class="badge">LOCAL LOG TRIAGE</span></header>
+<main><section class="hero"><p class="small green">OPEN-SOURCE DEVELOPER TOOL</p><h1>Find the failure signal.<br>Know what to check next.</h1><p>Paste agent/API logs, identify common error patterns, and export a report that excludes raw log text. No account, model calls, or API keys.</p></section>
+<section class="metrics" aria-label="Log overview"><div class="metric"><span>Inspected lines</span><strong id="inspected">0</strong></div><div class="metric"><span>Recognized signals</span><strong class="green" id="matched">0</strong></div><div class="metric"><span>Unclassified lines</span><strong class="amber" id="unknown">0</strong></div><div class="metric"><span>Other lines</span><strong id="ignored">0</strong></div></section>
+<div class="grid"><section class="panel"><div class="row"><h2><label for="input">Log console</label></h2><div class="actions"><button id="example">Example</button><button id="clear">Clear</button></div></div><p class="muted small">Plain text or JSON Lines. Maximum 1 MiB / 20,000 lines.</p><textarea id="input" spellcheck="false" placeholder="Paste a synthetic or local log…"></textarea><div class="actions"><button class="primary" id="run">Analyse logs</button><button id="load">Load log file</button><input type="file" id="file" accept=".txt,.log,.jsonl,.ndjson,text/plain" hidden></div><p id="error" class="error small" role="alert"></p><div class="notice">Input never leaves this page. Avoid sharing original logs; they may contain customer data or API keys. This tool checks patterns, not the provider's live state.</div></section>
+<section class="panel"><div class="row"><h2>Diagnostic signals</h2><span class="label" id="count">0 categories</span></div><p class="muted small" id="state" role="status">Analyse logs to get signals and suggested next checks.</p><div id="findings" class="findings"></div><div class="actions"><button id="copy" disabled>Copy safe report</button><button id="download" disabled>Download report</button></div><p class="muted small" id="copyState" role="status"></p><div class="notice">Line numbers refer to the text in your editor. A line may match multiple categories. No raw message, request IDs, key values, or URLs are reproduced in the report. Review it before sharing.</div></section></div>
+</main><footer>Agent Doctor · Original project by Akash Das · MIT license. Rule-based triage, not a confirmed diagnosis. Unknown lines need manual review. No network requests or automatic recovery actions.</footer>
+<script type="module">
+const MAX_BYTES=1048576;
+const MAX_LINES=20000;
+// All messages and evidence labels are fixed strings; no raw log values leave the analyser.
+const RULES=[
+{key:"quota",title:"Quota or billing limit",priority:"Check first",hint:"Check the provider's usage and billing limits. A retry alone may not restore quota.",status:[],words:/\b(?:insufficient_quota|quota exceeded|exceeded your current quota|billing hard limit|billing_hard_limit_reached)\b/i},
+{key:"auth",title:"Authentication failure",priority:"Check first",hint:"Verify the intended credential is active and loaded in the correct environment. Do not paste keys into a ticket.",status:[401],words:/\b(?:invalid_api_key|authentication_error|invalid api key|missing api key|unauthorized)\b/i},
+{key:"permission",title:"Access or permission denied",priority:"Check first",hint:"Check project, model and tool permissions against the intended account. Do not bypass access restrictions.",status:[403],words:/\b(?:permission_denied|permission denied|forbidden|access denied)\b/i},
+{key:"context",title:"Context length limit",priority:"Adjust input",hint:"Reduce prompt/history or split the task. Check the actual model context and reserved output.",status:[],words:/\b(?:context_length_exceeded|maximum context length|context window exceeded|prompt is too long|input too long)\b/i},
+{key:"rate",title:"Rate limit or 429 response",priority:"Check limit",hint:"Check whether the provider reported rate limiting or exhausted quota. If rate-limited, respect Retry-After when present and use bounded backoff with jitter; retry writes only when safe.",status:[429],words:/\b(?:rate_limit_exceeded|rate limit exceeded|too many requests|rate limit reached)\b/i},
+{key:"validation",title:"Invalid request or tool arguments",priority:"Check inputs",hint:"Validate tool arguments, required fields and supported parameters against the current schema before retrying.",status:[400,422],words:/\b(?:invalid_request_error|invalid arguments|invalid tool arguments|schema validation failed|validation error|unprocessable entity|bad request)\b/i},
+{key:"parse",title:"JSON or response parsing failure",priority:"Check inputs",hint:"Inspect the expected output schema and parse boundary. Validate JSON before passing it to downstream tools.",status:[],words:/\b(?:jsondecodeerror|json parse error|invalid json|unexpected token in json|failed to parse json|malformed json)\b/i},
+{key:"resource",title:"Resource or model not found",priority:"Check inputs",hint:"Verify the exact resource/model identifier, endpoint and permissions. A 404 may not reveal whether a resource exists.",status:[404],words:/\b(?:model_not_found|model not found|resource_not_found|resource not found)\b/i},
+{key:"timeout",title:"Timeout or unknown outcome",priority:"Check outcome",hint:"Inspect the last completed operation and reconcile whether it already succeeded. Increase timeouts only after understanding the bottleneck.",status:[408,504],words:/\b(?:etimedout|timed out|timeout_error|request timeout|gateway timeout|deadline exceeded)\b/i},
+{key:"network",title:"Network or connectivity issue",priority:"Check connectivity",hint:"Check authorized network access, DNS and endpoint health. Never weaken TLS or security controls to make a request pass.",status:[],words:/\b(?:econnreset|econnrefused|enotfound|eai_again|network error|connection refused|dns lookup failed|certificate verify failed)\b/i},
+{key:"server",title:"Upstream service error",priority:"Check provider",hint:"Check provider status and request logs. For safe operations, use limited backoff; reconcile uncertain writes before retrying.",status:[500,502,503],words:/\b(?:service_unavailable|service unavailable|bad gateway|internal server error|server_error)\b/i},
+{key:"conflict",title:"Conflict or duplicate operation",priority:"Check outcome",hint:"Inspect the conflicting resource and idempotency key. Reconcile existing records before retrying or creating a duplicate.",status:[409],words:/\b(?:idempotency_conflict|duplicate key|conflict error)\b/i},
+{key:"loop",title:"Agent step or recursion limit",priority:"Check control flow",hint:"Review stop conditions, repeated tools and the last successful step. Do not simply increase the loop limit.",status:[],words:/\b(?:graphrecursionerror|recursion limit exceeded|max iterations reached|max steps reached|maximum iterations reached)\b/i}
+];
+const own=(o,k)=>o && typeof o==="object" && Object.hasOwn(o,k)?o[k]:undefined;
+function str(v){return typeof v==="string"?v:"";}
+function status(v){if(typeof v==="number" && Number.isInteger(v) && v>=100&&v<=599)return v;if(typeof v==="string"&&/^[1-5]\d{2}$/.test(v))return Number(v);return null;}
+function classifyLine(line) {
+ const trimmed=line.trim();
+ let statuses=new Set(),message="",errorSignal=false,malformed=false,structured=false;
+ if(trimmed.startsWith("{")){
+  let obj;
+  try {obj=JSON.parse(trimmed);structured=!!obj&&typeof obj==="object"&&!Array.isArray(obj);}catch{malformed=true;}
+  if(structured){
+   const err=own(obj,"error"),resp=own(obj,"response"),http=own(obj,"http");
+   for(const value of [own(obj,"status"),own(obj,"statusCode"),own(obj,"status_code"),own(err,"status"),own(err,"statusCode"),own(resp,"status"),own(http,"status")]){
+     const s=status(value);if(s!==null)statuses.add(s);
+   }
+   const level=str(own(obj,"level")??own(obj,"severity")).toLowerCase();
+   errorSignal=["error","fatal","critical","exception","warn","warning"].includes(level)||!!err||[...statuses].some(s=>s>=400);
+   // An INFO/DEBUG log's payload or message can contain quoted user input: do not inspect unless it has explicit error evidence.
+   if(["info","debug","trace"].includes(level)&&![...statuses].some(s=>s>=400)&&!err)return {keys:[],errorSignal:false,malformed};
+   message=[own(obj,"message"),own(obj,"msg"),own(obj,"code"),own(obj,"error_code"),own(err,"message"),own(err,"code"),own(err,"type"),typeof err==="string"?err:""].map(str).filter(Boolean).join("\n");
+  }
+ }
+ if(!structured){
+  // Plain log text is inherently ambiguous. Only match labelled HTTP/status codes, not arbitrary numbers or IDs.
+  for(const match of trimmed.matchAll(/\b(?:HTTP(?:\/\d(?:\.\d)?)?\s+|status(?:[_ ]?code)?\s*[:=]\s*|response\s+status\s*[:=]?\s*)([1-5]\d{2})\b/gi)){
+    statuses.add(Number(match[1]));
+  }
+  if(/(?:^|\s|\[)(?:INFO|DEBUG|TRACE)(?:\s|:|\])/i.test(trimmed) && !/(?:\bERROR\b|\bFATAL\b)/i.test(trimmed) && ![...statuses].some(s=>s>=400))return {keys:[],errorSignal:false,malformed};
+  message=trimmed;
+  errorSignal=/\b(?:ERROR|FATAL|CRITICAL|EXCEPTION|WARN(?:ING)?)\b/i.test(trimmed)||[...statuses].some(s=>s>=400);
+ }
+ const found=RULES.filter(r=>r.status.some(s=>statuses.has(s))||r.words.test(message)).map(r=>r.key);
+ // Specific explicit signals take precedence over ambiguous status families.
+ if(found.includes("quota")&&found.includes("rate")) found.splice(found.indexOf("rate"),1);
+ if(found.includes("context")&&found.includes("validation")&&!/\b(?:invalid arguments|schema validation failed|invalid tool arguments)\b/i.test(message))found.splice(found.indexOf("validation"),1);
+ return {keys:found,errorSignal,malformed};
+}
+function analyse(text){
+ if(typeof text!=="string")throw TypeError("Log input must be text.");
+ if(new TextEncoder().encode(text).length>MAX_BYTES)throw RangeError("Use logs up to 1 MiB.");
+ const lines=text.split(/\r\n|\n|\r/);
+ if(lines.length>MAX_LINES)throw RangeError("Use at most 20,000 lines.");
+ const map=new Map();let inspected=0,matched=0,unknown=0,malformed=0,unknownLines=[];
+ lines.forEach((line,i)=>{
+   if(!line.trim())return;inspected++;
+   const r=classifyLine(line);
+   if(r.malformed)malformed++;
+   if(r.keys.length){matched++;for(const key of r.keys){const row=map.get(key)??{key,count:0,lines:[]};row.count++;if(row.lines.length<8)row.lines.push(i+1);map.set(key,row);}}
+   else if(r.errorSignal||r.malformed){unknown++;if(unknownLines.length<8)unknownLines.push(i+1);}
+ });
+ return {version:1,inspected,matched,unknown,ignored:inspected-matched-unknown,malformed,unknownLines,
+   findings:RULES.filter(rule=>map.has(rule.key)).map(rule=>({...map.get(rule.key),title:rule.title,priority:rule.priority,hint:rule.hint}))};
+}
+function report(text){
+ const r=analyse(text);
+ return ["# Agent Doctor — log triage","", "Inspected non-empty lines: "+r.inspected,"Lines with recognized signals: "+r.matched,"Unclassified/error-like lines: "+r.unknown,"Other lines: "+r.ignored,"Malformed JSON-looking lines: "+r.malformed,"",
+ ...r.findings.flatMap(f=>["## "+f.title,"- Signal occurrences: "+f.count,"- Sample line numbers: "+f.lines.join(", "),"- Suggested next check: "+f.hint,""]),
+ ...(r.unknown?["## Unclassified lines","Review sample line numbers locally: "+r.unknownLines.join(", "),""]:[]),
+ "Signals are heuristic, not confirmed root causes. Counts may overlap across categories. No raw log text or identifiers are included. Review before sharing."].join("\n")+"\n";
+}
+
+const $=id=>document.getElementById(id);
+const demo=['INFO Starting example agent','{"level":"error","status":429,"error":{"code":"rate_limit_exceeded","message":"Too many requests"}}','ERROR HTTP 401 invalid_api_key','WARN request timeout','ERROR HTTP 400 context_length_exceeded','{"level":"error","error":{"code":"insufficient_quota"},"status":429}','ERROR GraphRecursionError','ERROR custom integration failed','INFO Example completed'].join('\n');
+let snapshot=null,revision=0;
+function reset(){revision++;snapshot=null;for(const id of ["inspected","matched","unknown","ignored"])$(id).textContent="0";$("count").textContent="0 categories";$("findings").replaceChildren();$("copy").disabled=$("download").disabled=true;$("copyState").textContent=$("error").textContent="";$("state").textContent="Logs changed. Analyse again.";}
+function make(tag,text,className){const e=document.createElement(tag);e.textContent=text;if(className)e.className=className;return e;}
+function run(){reset();const text=$("input").value;try{const r=analyse(text);snapshot=text;for(const id of ["inspected","matched","unknown","ignored"])$(id).textContent=r[id].toLocaleString("en-US");$("count").textContent=r.findings.length+" categories";$("state").textContent=r.inspected?(r.findings.length?"Signals detected. Check evidence locally; counts can overlap.":"No known signals. This is not proof of a healthy run."):"Paste or load log text to begin.";
+ for(const f of r.findings){const box=make("article","","finding"),row=make("div","","row");row.append(make("h3",f.title),make("span",f.priority,"label"));box.append(row,make("p",f.count+" occurrence(s) · sample line(s): "+f.lines.join(", "),"evidence"),make("p",f.hint));$("findings").append(box);}
+ if(r.unknown){const box=make("article","","finding");box.append(make("h3","Unclassified or malformed log lines"),make("p",r.unknown+" line(s) · sample: "+r.unknownLines.join(", "),"evidence"),make("p","Review these locally. A rule match is not required for a genuine failure. "+r.malformed+" JSON-looking line(s) did not parse."));$("findings").append(box);}
+ $("copy").disabled=$("download").disabled=!r.inspected;
+ }catch(e){$("error").textContent=e.message;$("state").textContent="Unable to analyse. Check input limits.";}}
+$("input").addEventListener("input",reset);$("run").onclick=run;$("example").onclick=()=>{$("input").value=demo;run()};$("clear").onclick=()=>{$("input").value="";reset();$("input").focus()};
+$("load").onclick=()=>$("file").click();$("file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const ticket=++revision;try{if(f.size>MAX_BYTES)throw Error("Use a log file up to 1 MiB.");const s=await f.text();if(ticket!==revision)return;$("input").value=s;run()}catch(err){if(ticket===revision)$("error").textContent=err.message;}};
+$("copy").onclick=async()=>{if(snapshot===null)return;try{await navigator.clipboard.writeText(report(snapshot));$("copyState").textContent="Report copied."}catch{$("copyState").textContent="Copy is unavailable here. Use Download report."}};
+$("download").onclick=()=>{if(snapshot===null)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([report(snapshot)],{type:"text/markdown;charset=utf-8"}));a.download="agent-doctor-report.md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);};
+$("input").value=demo;run();
+</script></body></html>

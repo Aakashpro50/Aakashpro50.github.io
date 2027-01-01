@@ -1,0 +1,9 @@
+Please produce a concise analysis of the project requirements.
+
+Keep all evidence and distinguish verified results from assumptions.
+
+The target audience is a beginner who needs practical next steps.
+
+Keep all evidence and distinguish verified results from assumptions.
+
+Return the result as a short checklist.

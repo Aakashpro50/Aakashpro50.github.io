@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "inspected": 9,
+  "matched": 6,
+  "unknown": 1,
+  "ignored": 2,
+  "malformed": 0,
+  "unknownLines": [
+    8
+  ],
+  "findings": [
+    {
+      "key": "quota",
+      "count": 1,
+      "lines": [
+        6
+      ],
+      "title": "Quota or billing limit",
+      "priority": "Check first",
+      "hint": "Check the provider's usage and billing limits. A retry alone may not restore quota."
+    },
+    {
+      "key": "auth",
+      "count": 1,
+      "lines": [
+        3
+      ],
+      "title": "Authentication failure",
+      "priority": "Check first",
+      "hint": "Verify the intended credential is active and loaded in the correct environment. Do not paste keys into a ticket."
+    },
+    {
+      "key": "context",
+      "count": 1,
+      "lines": [
+        5
+      ],
+      "title": "Context length limit",
+      "priority": "Adjust input",
+      "hint": "Reduce prompt/history or split the task. Check the actual model context and reserved output."
+    },
+    {
+      "key": "rate",
+      "count": 1,
+      "lines": [
+        2
+      ],
+      "title": "Rate limit or 429 response",
+      "priority": "Check limit",
+      "hint": "Check whether the provider reported rate limiting or exhausted quota. If rate-limited, respect Retry-After when present and use bounded backoff with jitter; retry writes only when safe."
+    },
+    {
+      "key": "timeout",
+      "count": 1,
+      "lines": [
+        4
+      ],
+      "title": "Timeout or unknown outcome",
+      "priority": "Check outcome",
+      "hint": "Inspect the last completed operation and reconcile whether it already succeeded. Increase timeouts only after understanding the bottleneck."
+    },
+    {
+      "key": "loop",
+      "count": 1,
+      "lines": [
+        7
+      ],
+      "title": "Agent step or recursion limit",
+      "priority": "Check control flow",
+      "hint": "Review stop conditions, repeated tools and the last successful step. Do not simply increase the loop limit."
+    }
+  ]
+}

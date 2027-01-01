@@ -14,6 +14,17 @@ Check a webhook before a changed field quietly breaks an automation. Compare two
 
 [Generate a setup checklist](https://aakashpro50.github.io/n8n-flowbrief/) from a workflow export before handing it to a teammate. [Browse the source](https://github.com/Aakashpro50/Aakashpro50.github.io/tree/main/n8n-flowbrief).
 
+## Offline tools
+
+| App | What you can do | Code |
+| --- | --- | --- |
+| [VisitLipi](https://aakashpro50.github.io/visitlipi/) | Prepare a visit brief with synthetic notes | [Source](https://github.com/Aakashpro50/Aakashpro50.github.io/tree/main/visitlipi) |
+| [Agent Doctor](https://aakashpro50.github.io/agent-doctor/) | Review AI agent failures in local logs | [Source](https://github.com/Aakashpro50/Aakashpro50.github.io/tree/main/agent-doctor) |
+| [n8n Workflow Doctor](https://aakashpro50.github.io/workflow-doctor/) | Check workflow connections and preview renames | [Source](https://github.com/Aakashpro50/Aakashpro50.github.io/tree/main/workflow-doctor) |
+| [Prompt Budget Studio](https://aakashpro50.github.io/prompt-budget-studio/) | Find repeated prompt text and estimate costs | [Source](https://github.com/Aakashpro50/Aakashpro50.github.io/tree/main/prompt-budget-studio) |
+
+VisitLipi is a research prototype. Use fictional data only. Each tool runs locally in your browser.
+
 ## More projects
 
 - [PromptLens](https://github.com/Aakashpro50/prompt-lens-magic) generates four image prompts from one idea.

@@ -1,0 +1,52 @@
+✔ empty prompt is valid (4.307228ms)
+✔ single paragraph no candidate (0.975103ms)
+✔ exact repeated paragraph candidate (0.682846ms)
+✔ nonadjacent exact repeat (0.314277ms)
+✔ different case not removed (0.345515ms)
+✔ different whitespace not removed (0.228847ms)
+✔ short repeated commands skipped (0.223889ms)
+✔ no selection is byte identical (0.379098ms)
+✔ selected repeat removed only, original first remains (0.395889ms)
+✔ three repeated paragraphs produce two candidates (0.554597ms)
+✔ selected candidate order does not alter result (0.381123ms)
+✔ selecting duplicate IDs is idempotent (0.250568ms)
+✔ unknown selection fails closed (0.885074ms)
+✔ invalid selection fails closed (0.898559ms)
+✔ multiline exact repeat found (0.199342ms)
+✔ fenced code protected (0.187741ms)
+✔ backtick fence protected (0.263222ms)
+✔ unclosed fence protects remainder (0.190136ms)
+✔ shorter fence does not end a longer fence (0.201416ms)
+✔ prose around a fence remains eligible (0.131797ms)
+✔ indented code ignored (0.135053ms)
+✔ list items excluded (0.090369ms)
+✔ markdown headings excluded (0.071714ms)
+✔ quote blocks excluded (0.070872ms)
+✔ inline code excluded (0.069611ms)
+✔ JSON and tags excluded (0.066935ms)
+✔ CRLF original untouched without selection (0.92ms)
+✔ lone CR line endings (0.177622ms)
+✔ candidate cap and omitted count (4.798416ms)
+✔ size guard rejects oversized inputs (6.606906ms)
+✔ UTF8 byte guard counts actual bytes (19.359548ms)
+✔ unicode metrics distinguish bytes and characters (1.260636ms)
+✔ Hindi repeat eligible (3.086619ms)
+✔ ratio configurable (0.223087ms)
+✔ invalid ratios rejected (0.772764ms)
+✔ reserve larger than context rejected (0.803581ms)
+✔ cost uses supplied rate per million (1.65934ms)
+✔ negative remaining reports overflow (0.202859ms)
+✔ invalid budget inputs rejected (0.394127ms)
+✔ no selected change to intervening content (0.29453ms)
+✔ adversarial literal markup remains unchanged (3.692791ms)
+✔ randomized selection removes exactly approved spans (67.094135ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 464.677382
+
+Build succeeded. CLI audit and explicit selection succeeded. Browser smoke not verified: Chromium binary unavailable and download denied.
